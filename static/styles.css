@@ -5446,3 +5446,10 @@ html[data-theme="light"] .roadmap-pill em.rm-practice-tag {
   min-width: 0;
   max-width: 100%;
 }
+@media (max-width: 620px) {
+  .schedule-dialog .schedule { min-width: 540px; }
+  .schedule-dialog .schedule .slot-label { width: 62px; }
+  .schedule-dialog .schedule tbody tr { height: 34px; }
+  .schedule-dialog .schedule td .cell { padding: 4px 5px; }
+  .schedule-dialog .schedule td .cell .cname { font-size: 11px; }
+}

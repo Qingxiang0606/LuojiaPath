@@ -2711,7 +2711,7 @@ function openSchedule(plan, { previous = null, replacementId = null, openExport 
   const scrollTop = stayingOpen ? $('.schedule-content', dialog)?.scrollTop : 0;
   const chosenWeek = stayingOpen ? Number($('#schedule-week', dialog)?.value) : 0;
   const monday = stayingOpen ? $('#schedule-first-monday', dialog)?.value || '' : '';
-  const wideGrid = stayingOpen && $('#schedule-grid', dialog)?.classList.contains('show-week-grid');
+  const wideGrid = stayingOpen ? $('#schedule-grid', dialog)?.classList.contains('show-week-grid') : true;
   const oldTableScroll = stayingOpen ? $('.schedule-wrap', dialog)?.scrollLeft : 0;
   if (dialog.open && !stayingOpen) dialog.close();
   clearScheduleDownload(dialog);
@@ -2772,12 +2772,12 @@ function openSchedule(plan, { previous = null, replacementId = null, openExport 
         <button type="submit" class="btn small ai">找同类选修课</button>
       </form>` : ''}
       ${!preview && scheduled.length && !electives.length ? '<p class="schedule-beginner-note">这份课表目前排的都是必修课。点课程块可以查看上课时间和教学班。</p>' : ''}
-      ${(actual || addableCourses.length) ? `<div class="schedule-top-bar">
-        ${actual ? `<div class="schedule-week-controls">
-          <label>教学周 <select id="schedule-week">${Array.from({ length: finalWeek }, (_, i) => `<option value="${i + 1}" ${i + 1 === initialWeek ? 'selected' : ''}>第 ${i + 1} 周</option>`).join('')}</select></label>
-          <label>第 1 周的周一 <input type="date" id="schedule-first-monday"></label>
-          <button type="button" class="btn ghost small schedule-view-toggle" aria-pressed="false">显示周视图</button>
-        </div>` : '<div></div>'}
+      ${(shown.sessions.length || actual || addableCourses.length) ? `<div class="schedule-top-bar">
+        <div class="schedule-week-controls">
+          ${actual ? `<label>教学周 <select id="schedule-week">${Array.from({ length: finalWeek }, (_, i) => `<option value="${i + 1}" ${i + 1 === initialWeek ? 'selected' : ''}>第 ${i + 1} 周</option>`).join('')}</select></label>
+          <label>第 1 周的周一 <input type="date" id="schedule-first-monday"></label>` : ''}
+          ${shown.sessions.length ? `<button type="button" class="btn ghost small schedule-view-toggle" aria-pressed="${wideGrid ? 'true' : 'false'}">${wideGrid ? '切换每日列表' : '显示周视图'}</button>` : ''}
+        </div>
         ${!preview && addableCourses.length ? `<details class="schedule-add-fold"><summary>手动加课</summary><div class="schedule-add-bar">
           <select id="sch-add-select" aria-label="手动加一门本专业课程">
             <option value="">+ 手动加一门课（${addableCourses.length} 门可选）…</option>
@@ -2850,14 +2850,14 @@ function openSchedule(plan, { previous = null, replacementId = null, openExport 
   const viewToggle = $('.schedule-view-toggle', dialog);
   if (firstMonday) firstMonday.value = monday;
   if (exportForm && monday) exportForm.elements.week_start.value = monday;
-  if (viewToggle && wideGrid) {
-    viewToggle.setAttribute('aria-pressed', 'true');
-    viewToggle.textContent = '显示每日列表';
+  if (viewToggle) {
+    viewToggle.setAttribute('aria-pressed', String(!!wideGrid));
+    viewToggle.textContent = wideGrid ? '切换每日列表' : '显示周视图';
   }
   viewToggle?.addEventListener('click', () => {
     const active = grid.classList.toggle('show-week-grid');
     viewToggle.setAttribute('aria-pressed', String(active));
-    viewToggle.textContent = active ? '显示每日列表' : '显示周视图';
+    viewToggle.textContent = active ? '切换每日列表' : '显示周视图';
   });
   const refreshWeek = () => {
     grid.innerHTML = scheduleHTML(shown, Number(weekSelect.value), firstMonday.value, changes, !!preview);
