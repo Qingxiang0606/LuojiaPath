@@ -5453,3 +5453,68 @@ html[data-theme="light"] .roadmap-pill em.rm-practice-tag {
   .schedule-dialog .schedule td .cell { padding: 4px 5px; }
   .schedule-dialog .schedule td .cell .cname { font-size: 11px; }
 }
+
+/* 2026-12-07 prominent default-open planner preferences */
+.plan-advanced {
+  margin-top: 14px;
+  border: 1.5px solid rgba(56, 178, 160, .38);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(31, 116, 105, .13), rgba(20, 32, 38, .36));
+  padding: 12px 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+html[data-theme="light"] .plan-advanced {
+  border-color: rgba(23, 89, 81, .28);
+  background: linear-gradient(160deg, rgba(23, 89, 81, .07), rgba(252, 251, 248, .92));
+  box-shadow: 0 6px 18px rgba(20, 34, 40, .06), inset 0 1px 0 #fff;
+}
+.plan-advanced > summary {
+  font-size: 14px;
+  padding: 2px 0;
+}
+.plan-adv-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--p-ink);
+  letter-spacing: -.01em;
+}
+.plan-adv-summary {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 178, 160, .16);
+  border: 1px solid rgba(56, 178, 160, .28);
+  color: var(--p-ink);
+  font-weight: 600;
+}
+html[data-theme="light"] .plan-adv-summary {
+  background: rgba(23, 89, 81, .10);
+  border-color: rgba(23, 89, 81, .20);
+  color: #134d46;
+}
+@media (max-width: 620px) {
+  .plan-advanced {
+    padding: 12px 13px;
+  }
+  .plan-advanced > summary {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .plan-adv-summary {
+    text-align: left;
+    font-size: 11px;
+  }
+  .planner-assist-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .planner-assist-row input {
+    min-width: 0;
+    flex: 1 1 180px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .planner-assist-row .btn {
+    min-height: 44px;
+  }
+}

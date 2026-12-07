@@ -1607,9 +1607,9 @@ function renderDashboard() {
             <button class="btn ai plan-go-btn" id="plan-generate">${icon('target')}${scheduleSource.button}</button>
           </div>
         </div>
-        <details class="plan-advanced" ${hasAdvPinned ? 'open' : ''}>
+        <details class="plan-advanced" open>
           <summary>
-            <span class="plan-adv-title">排课偏好与高阶设置</span>
+            <span class="plan-adv-title">排课策略、时间偏好与一句话设条件</span>
             <span class="plan-adv-summary" id="plan-adv-summary">${esc(planAdvSummaryText())}</span>
           </summary>
           <div class="plan-advanced-body">
