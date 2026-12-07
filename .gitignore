@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.DS_Store
+data/real/ai_config.json
+data/real/ai_config.json.tmp
+data/real/sessions.json
+data/real/sessions.json.tmp
+data/real/admin_state.json
+data/real/admin_state.json.tmp
+docs/
+legacy/

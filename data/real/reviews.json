@@ -1,0 +1,82 @@
+[
+  {
+    "id": "rv-01",
+    "course_id": "sim-core-08",
+    "course": "数据挖掘",
+    "author": "匿名（模拟）",
+    "rating": 4,
+    "content": "实验和理论结合紧密，期末项目工作量偏大，建议提前组队。",
+    "status": "approved",
+    "created": "2026-11-12"
+  },
+  {
+    "id": "rv-02",
+    "course_id": "sim-core-12",
+    "course": "人机交互",
+    "author": "匿名（模拟）",
+    "rating": 5,
+    "content": "课程设计占比较高，组队展示能学到不少原型工具。",
+    "status": "approved",
+    "created": "2026-11-09"
+  },
+  {
+    "id": "rv-03",
+    "course_id": "sim-core-01",
+    "course": "概率论与数理统计A",
+    "author": "匿名（模拟）",
+    "rating": 3,
+    "content": "A 类难度明显高于 B 类，选课时要按方案要求核对 A/B 类别。",
+    "status": "approved",
+    "created": "2026-11-03"
+  },
+  {
+    "id": "rv-04",
+    "course_id": "sim-plat-09",
+    "course": "数据库原理（理论）",
+    "author": "匿名（模拟）",
+    "rating": 4,
+    "content": "理论课节奏偏快，配套实验课一定要选。",
+    "status": "pending",
+    "created": "2026-11-20"
+  },
+  {
+    "id": "rv-05",
+    "course_id": "cs-core-04",
+    "course": "机器学习",
+    "author": "匿名（模拟）",
+    "rating": 5,
+    "content": "作业含较多推导，适合愿意投入时间的同学。",
+    "status": "approved",
+    "created": "2026-11-18"
+  },
+  {
+    "id": "rv-06",
+    "course_id": "ems-core-01",
+    "course": "公司金融",
+    "author": "匿名（模拟）",
+    "rating": 4,
+    "content": "案例多，考试计算量大，平时作业要跟上。",
+    "status": "pending",
+    "created": "2026-11-21"
+  },
+  {
+    "id": "rv-07",
+    "course_id": "jou-core-07",
+    "course": "国际新闻阅读与写作",
+    "author": "匿名（模拟）",
+    "rating": 5,
+    "content": "英文阅读量大，但写作训练很扎实。",
+    "status": "approved",
+    "created": "2026-11-16"
+  },
+  {
+    "id": "rv-08",
+    "course_id": "sim-core-13",
+    "course": "应用机器学习（理论）",
+    "author": "匿名（模拟）",
+    "rating": 1,
+    "content": "这条是演示用的驳回样例，含不当内容。",
+    "status": "rejected",
+    "created": "2026-11-22"
+  }
+]

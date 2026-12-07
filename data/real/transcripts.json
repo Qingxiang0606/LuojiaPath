@@ -1,0 +1,308 @@
+{
+  "2024302111001": {
+    "student_id": "2024302111001",
+    "student_name": "谢宇轩",
+    "curriculum_id": "sim-imis-2024",
+    "current_semester": 5,
+    "entries": [
+      {
+        "course_id": "sim-pub-06",
+        "semester": 1,
+        "grade": 88,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-09",
+        "semester": 1,
+        "grade": 90,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-11",
+        "semester": 1,
+        "grade": 89,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-12",
+        "semester": 1,
+        "grade": 92,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-13",
+        "semester": 1,
+        "grade": 91,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-14",
+        "semester": 1,
+        "grade": 85,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-e1",
+        "semester": 1,
+        "grade": 78,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-xpub-1",
+        "semester": 1,
+        "grade": 83,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-01",
+        "semester": 1,
+        "grade": 89,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-02",
+        "semester": 1,
+        "grade": 91,
+        "status": "passed"
+      },
+      {
+        "course_id": "ge-r1",
+        "semester": 1,
+        "grade": 88,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-01",
+        "semester": 2,
+        "grade": 81,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-03",
+        "semester": 2,
+        "grade": 85,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-08",
+        "semester": 2,
+        "grade": 86,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-e2",
+        "semester": 2,
+        "grade": 74,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-03",
+        "semester": 2,
+        "grade": 88,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-04",
+        "semester": 2,
+        "grade": 92,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-05",
+        "semester": 2,
+        "grade": 84,
+        "status": "passed"
+      },
+      {
+        "course_id": "ge-r2",
+        "semester": 2,
+        "grade": 84,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-02",
+        "semester": 3,
+        "grade": 79,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-10",
+        "semester": 3,
+        "grade": 86,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-xpub-2",
+        "semester": 3,
+        "grade": 82,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-06",
+        "semester": 3,
+        "grade": 87,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-07",
+        "semester": 3,
+        "grade": 80,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-08",
+        "semester": 3,
+        "grade": 89,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-core-02",
+        "semester": 3,
+        "grade": 76,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-core-03",
+        "semester": 3,
+        "grade": 85,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-ele-02",
+        "semester": 3,
+        "grade": 88,
+        "status": "passed"
+      },
+      {
+        "course_id": "ge-r3",
+        "semester": 3,
+        "grade": 90,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-05",
+        "semester": 4,
+        "grade": 84,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-pub-07",
+        "semester": 4,
+        "grade": 87,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-09",
+        "semester": 4,
+        "grade": 86,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-10",
+        "semester": 4,
+        "grade": 90,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-core-01",
+        "semester": 4,
+        "grade": 72,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-core-04",
+        "semester": 4,
+        "grade": 83,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-core-05",
+        "semester": 4,
+        "grade": 88,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-ele-01",
+        "semester": 4,
+        "grade": 85,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-ele-03",
+        "semester": 4,
+        "grade": 86,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-imis-ge-e",
+        "semester": 4,
+        "grade": 86,
+        "status": "passed"
+      },
+      {
+        "course_id": "sim-plat-11",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "course_id": "sim-plat-12",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "course_id": "sim-core-06",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "course_id": "sim-core-07",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "course_id": "sim-core-08",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "course_id": "sim-core-09",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "course_id": "sim-core-10",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "course_id": "sim-core-11",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "course_id": "sim-core-12",
+        "semester": 5,
+        "grade": null,
+        "status": "in_progress"
+      },
+      {
+        "id": "tr-96895ca21c",
+        "course_id": "sim-pub-04",
+        "name": "思想道德与法治",
+        "category_id": "pub_req",
+        "credits": 3.0,
+        "semester": 1,
+        "grade": 86.0,
+        "status": "passed"
+      }
+    ]
+  }
+}

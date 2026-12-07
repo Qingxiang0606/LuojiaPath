@@ -1,0 +1,28 @@
+{
+  "students": [
+    {
+      "id": "2024302111001",
+      "name": "谢宇轩",
+      "role": "student",
+      "college": "信息管理学院",
+      "major": "信息管理与信息系统",
+      "year": 2024,
+      "curriculum_id": "sim-imis-2024",
+      "password_hash": {
+        "salt": "30a40be5ffe2d7b011bb579022c3c6a6",
+        "hash": "f3836c28b54b4522fb6096d69f90e598637d75eef905516d0752b3a7241d71ab"
+      }
+    }
+  ],
+  "admins": [
+    {
+      "id": "admin",
+      "name": "系统管理员",
+      "role": "admin",
+      "password_hash": {
+        "salt": "79a28a5867aea92bc30d5ffbeb8b9a91",
+        "hash": "bce81fddee7e6ce852f65808a5136c8b764fea8e3d3cc602a56eca8948871865"
+      }
+    }
+  ]
+}
