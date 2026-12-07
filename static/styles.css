@@ -5396,3 +5396,53 @@ html[data-theme="light"] .roadmap-pill em.rm-practice-tag {
 .schedule-more-actions p { margin: 3px 0 7px; font-size: 12px; line-height: 1.55; }
 .schedule-more-actions > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .tour-course-note { padding: 7px 0; }
+
+/* 2026-12-07 mobile schedule dialog overflow fix */
+.schedule-dialog {
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+}
+.schedule-heading {
+  min-width: 0;
+  max-width: 100%;
+}
+.schedule-heading > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.schedule-badges {
+  min-width: 0;
+  max-width: 100%;
+}
+.schedule-badges .badge {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.4;
+  border-radius: 10px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.schedule-content {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.schedule-dialog .schedule-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.schedule-dialog .schedule-grid-heading,
+.schedule-dialog .schedule-replacement-picker,
+.schedule-dialog .schedule-top-bar,
+.schedule-dialog .schedule-details,
+.schedule-dialog .schedule-detail {
+  min-width: 0;
+  max-width: 100%;
+}
+.schedule-dialog .schedule-add-bar select,
+.schedule-dialog .schedule-replacement-picker select {
+  min-width: 0;
+  max-width: 100%;
+}

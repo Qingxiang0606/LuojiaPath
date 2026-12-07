@@ -2960,6 +2960,9 @@ function openSchedule(plan, { previous = null, replacementId = null, openExport 
   }
   if (!preview) bindExceptionButtons(plan, true);
   if (!stayingOpen) dialog.showModal();
+  dialog.scrollLeft = 0;
+  const contentEl = $('.schedule-content', dialog);
+  if (contentEl) contentEl.scrollLeft = 0;
   if (stayingOpen) {
     $('.schedule-content', dialog).scrollTop = scrollTop;
     const table = $('.schedule-wrap', dialog);
