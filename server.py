@@ -6,7 +6,6 @@
 """
 import argparse
 import base64
-import gzip
 import hashlib
 import hmac
 import json
@@ -50,28 +49,6 @@ PDF_WHITELIST = {"sim_2024_plan.pdf", "cs_2024_plan.pdf", "ems_2024_plan.pdf", "
 
 LOCK = threading.RLock()
 SESSION_TTL = 8 * 3600
-_STATIC_LOCK = threading.Lock()
-_STATIC_CACHE = {}
-_GZIP_CTYPES = ("text/", "application/javascript", "application/json", "image/svg+xml")
-
-
-def _load_static_asset(fp: Path, ext: str):
-    """Read, ETag-tag, and gzip-precompress static files in memory for fast serving."""
-    st = fp.stat()
-    key = (str(fp), st.st_mtime_ns, st.st_size)
-    with _STATIC_LOCK:
-        cached = _STATIC_CACHE.get(key)
-        if cached is not None:
-            return cached
-    raw = fp.read_bytes()
-    etag = f'W/"{st.st_mtime_ns:x}-{st.st_size:x}"'
-    gz = gzip.compress(raw, compresslevel=6) if ext in (".js", ".css", ".html", ".svg", ".json") and len(raw) >= 512 else None
-    entry = (raw, gz, etag)
-    with _STATIC_LOCK:
-        if len(_STATIC_CACHE) > 64:
-            _STATIC_CACHE.clear()
-        _STATIC_CACHE[key] = entry
-    return entry
 
 
 def _load_sessions():
@@ -1524,10 +1501,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def _send(self, code, body, ctype="application/json; charset=utf-8", extra=None):
         data = body if isinstance(body, bytes) else body.encode("utf-8")
-        extra_headers = dict(extra or {})
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
+        extra_headers = dict(extra or {})
         if "Cache-Control" not in extra_headers:
             self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
@@ -1537,7 +1514,7 @@ class Handler(BaseHTTPRequestHandler):
         for k, v in extra_headers.items():
             self.send_header(k, v)
         self.end_headers()
-        if getattr(self, "_head_only", False) or code == 304:
+        if getattr(self, "_head_only", False):
             return
         try:
             self.wfile.write(data)
@@ -1675,14 +1652,7 @@ class Handler(BaseHTTPRequestHandler):
         path = u.path
         q = parse_qs(u.query)
         if path in ("/", "/index.html"):
-            raw, gz, _ = _load_static_asset(STATIC / "index.html", ".html")
-            accept_gz = "gzip" in (self.headers.get("Accept-Encoding") or "").lower()
-            extra = {"Cache-Control": "no-cache"}
-            if accept_gz and gz is not None:
-                extra["Content-Encoding"] = "gzip"
-                extra["Vary"] = "Accept-Encoding"
-                return self._send(200, gz, "text/html; charset=utf-8", extra=extra)
-            return self._send(200, raw, "text/html; charset=utf-8", extra=extra)
+            return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
         if path.startswith("/static/"):
             fp = (STATIC / path[len("/static/"):]).resolve()
             if not fp.is_file() or STATIC not in fp.parents:
@@ -1698,27 +1668,8 @@ class Handler(BaseHTTPRequestHandler):
                 ".webp": "image/webp",
                 ".woff2": "font/woff2",
             }.get(ext, "application/octet-stream")
-            raw, gz, etag = _load_static_asset(fp, ext)
-            if ext in (".jpg", ".jpeg", ".png", ".svg", ".webp", ".woff2"):
-                cache_ctl = "public, max-age=86400"
-            elif ext in (".js", ".css"):
-                cache_ctl = "public, max-age=300, stale-while-revalidate=86400"
-            else:
-                cache_ctl = "no-store"
-            inm = (self.headers.get("If-None-Match") or "").strip()
-            if inm and etag in [t.strip() for t in inm.split(",")]:
-                self.send_response(304)
-                self.send_header("ETag", etag)
-                self.send_header("Cache-Control", cache_ctl)
-                self.end_headers()
-                return
-            extra = {"Cache-Control": cache_ctl, "ETag": etag}
-            accept_gz = "gzip" in (self.headers.get("Accept-Encoding") or "").lower()
-            if accept_gz and gz is not None:
-                extra["Content-Encoding"] = "gzip"
-                extra["Vary"] = "Accept-Encoding"
-                return self._send(200, gz, ctype, extra=extra)
-            return self._send(200, raw, ctype, extra=extra)
+            extra = {"Cache-Control": "public, max-age=3600"} if ext in (".jpg", ".jpeg", ".png", ".svg", ".webp", ".woff2") else None
+            return self._send(200, fp.read_bytes(), ctype, extra=extra)
         if path == "/api/health":
             return self._json(200, {"ok": True, "time": datetime.now().isoformat(timespec="seconds")})
         if path == "/api/meta":
