@@ -2,7 +2,9 @@ name: Keep LuojiaPath Awake
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -12,5 +14,5 @@ jobs:
     steps:
       - name: Ping LuojiaPath health endpoint
         run: |
-          curl -fsSL --retry 2 --retry-delay 5 --max-time 60 https://luojiapath.onrender.com/api/meta >/dev/null
+          curl -fsSL --retry 3 --retry-delay 5 --max-time 60 https://luojiapath.onrender.com/api/health >/dev/null
           echo "OK: LuojiaPath is awake at $(date -u '+%Y-%m-%d %H:%M:%S UTC')"

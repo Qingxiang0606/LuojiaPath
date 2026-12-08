@@ -1757,7 +1757,7 @@ html[data-theme="light"] .login { background: #edf2fb; }
   color: #f4f6fc;
   background:
     linear-gradient(106deg, rgba(7, 11, 24, .90) 0%, rgba(10, 17, 36, .66) 54%, rgba(13, 21, 44, .34) 100%),
-    url('/static/login-bg.png') 86% center / cover no-repeat;
+    url('/static/login-bg.jpg') 86% center / cover no-repeat;
 }
 .login-visual::before {
   content: "";
@@ -1774,7 +1774,7 @@ html[data-theme="light"] .login-visual {
   color: #111c36;
   background:
     linear-gradient(110deg, rgba(247, 250, 255, .93) 0%, rgba(238, 244, 254, .80) 56%, rgba(230, 238, 252, .50) 100%),
-    url('/static/login-bg.png') 86% center / cover no-repeat;
+    url('/static/login-bg.jpg') 86% center / cover no-repeat;
 }
 html[data-theme="light"] .login-visual::before {
   background: radial-gradient(600px 420px at 12% 16%, rgba(91, 108, 255, .12), transparent 66%);
@@ -2598,7 +2598,7 @@ html[data-theme="light"] .login.login-scene {
   background:
     linear-gradient(to right, #080f2266 0%, transparent 62%, var(--login-ground) 100%),
     linear-gradient(to top, #071021e8, transparent 53%),
-    url('/static/login-bg.png') right 58% / cover no-repeat;
+    url('/static/login-bg.jpg') right 58% / cover no-repeat;
 }
 .login-scene .login-visual, html[data-theme="light"] .login-scene .login-visual {
   justify-content: flex-start; overflow: visible; color: #fff;
@@ -2704,7 +2704,7 @@ html[data-theme="light"] .account-layout { --rail-current: #e2e9fc; --rail-curre
   .login-scene::before {
     inset: 0 0 auto; height: 221px;
     background: linear-gradient(to top, var(--login-ground), #0b14263d 36%, #09162e7a),
-      url('/static/login-bg.png') center 58% / cover no-repeat;
+      url('/static/login-bg.jpg') center 58% / cover no-repeat;
   }
   .login-scene .login-visual, html[data-theme="light"] .login-scene .login-visual { min-height: 204px; padding: 16px 23px 23px; }
   .login-scene .login-hero { padding: 0; margin: auto 0 0; }
@@ -3768,7 +3768,7 @@ html[data-theme="light"] .login.login-scene {
   background:
     linear-gradient(108deg, rgba(7, 17, 21, .76) 0%, rgba(9, 20, 24, .28) 44%, rgba(8, 18, 22, .56) 100%),
     linear-gradient(to top, rgba(7, 15, 19, .88) 0%, transparent 48%),
-    url('/static/login-bg.png') 96% 48% / cover no-repeat !important;
+    url('/static/login-bg.jpg') 96% 48% / cover no-repeat !important;
 }
 .login-scene .login-hero h1 {
   font-family: var(--serif);
@@ -4046,7 +4046,7 @@ html[data-theme="light"] .login.login-scene.login-immersive {
       rgba(11, 21, 35, .07) 58%,
       transparent 72%),
     linear-gradient(to top, rgba(7, 13, 24, .74) 0%, transparent 34%),
-    url('/static/login-bg.png') right center / cover no-repeat !important;
+    url('/static/login-bg.jpg') right center / cover no-repeat !important;
 }
 .login-left-stage {
   position: relative;
@@ -4179,7 +4179,7 @@ html[data-theme="light"] .login-immersive .login-utilities button { color: #1455
     height: 280px;
     background:
       linear-gradient(to top, #09121e 0%, rgba(9, 18, 30, .42) 48%, rgba(8, 16, 28, .28) 100%),
-      url('/static/login-bg.png') 78% 28% / cover no-repeat !important;
+      url('/static/login-bg.jpg') 78% 28% / cover no-repeat !important;
   }
   .login-left-stage {
     width: 100%;
