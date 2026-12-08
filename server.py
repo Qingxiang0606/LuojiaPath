@@ -1525,16 +1525,6 @@ class Handler(BaseHTTPRequestHandler):
     def _send(self, code, body, ctype="application/json; charset=utf-8", extra=None):
         data = body if isinstance(body, bytes) else body.encode("utf-8")
         extra_headers = dict(extra or {})
-        if (
-            code == 200
-            and len(data) >= 512
-            and "Content-Encoding" not in extra_headers
-            and ctype.startswith(_GZIP_CTYPES)
-            and "gzip" in (self.headers.get("Accept-Encoding") or "").lower()
-        ):
-            data = gzip.compress(data, compresslevel=5)
-            extra_headers["Content-Encoding"] = "gzip"
-            extra_headers.setdefault("Vary", "Accept-Encoding")
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))

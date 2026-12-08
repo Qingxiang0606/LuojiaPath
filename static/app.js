@@ -211,10 +211,26 @@ function errorHTML(err) {
 
 /* ---------------------------------------------------------------- boot */
 async function boot() {
-  try {
-    state.meta = await api('/api/meta');
-  } catch (e) {
-    app.innerHTML = `<div class="app-loading">无法连接服务端，请确认 python3 server.py 已启动。</div>`;
+  const retryDelays = [1200, 2500, 4000];
+  let lastErr = null;
+  for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+    try {
+      state.meta = await api('/api/meta');
+      lastErr = null;
+      break;
+    } catch (e) {
+      lastErr = e;
+      if (attempt < retryDelays.length) {
+        app.innerHTML = `<div class="app-loading">正在连接服务器…（第 ${attempt + 1}/${retryDelays.length} 次重试）</div>`;
+        await new Promise(r => setTimeout(r, retryDelays[attempt]));
+      }
+    }
+  }
+  if (lastErr) {
+    const isLocal = ['127.0.0.1', 'localhost'].includes(location.hostname);
+    app.innerHTML = isLocal
+      ? `<div class="app-loading">无法连接服务端，请确认 python3 server.py 已启动。</div>`
+      : `<div class="app-loading" style="display:grid;gap:12px;justify-items:center;text-align:center;padding:24px"><p>暂时无法连接云端服务，可能是网络切换波动，请点击下方按钮重试。</p><button class="btn small" data-action="reload-page">重新连接</button></div>`;
     return;
   }
   if (state.token && state.user) {
