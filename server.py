@@ -46,6 +46,11 @@ PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"
 STATE_FILE = DATA / "admin_state.json"
 SESSIONS_FILE = DATA / "sessions.json"
 PDF_WHITELIST = {"sim_2024_plan.pdf", "cs_2024_plan.pdf", "ems_2024_plan.pdf", "journal_2025_plan.pdf"}
+VERSIONED_ASSETS = ("theme.js", "styles.css", "app.js")
+
+
+def asset_version(data):
+    return hashlib.sha256(data).hexdigest()[:16]
 
 LOCK = threading.RLock()
 SESSION_TTL = 8 * 3600
@@ -1652,7 +1657,12 @@ class Handler(BaseHTTPRequestHandler):
         path = u.path
         q = parse_qs(u.query)
         if path in ("/", "/index.html"):
-            return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
+            html = (STATIC / "index.html").read_text(encoding="utf-8")
+            html = html.replace('data-public-demo=""', f'data-public-demo="{int(PUBLIC_DEMO)}"')
+            for name in VERSIONED_ASSETS:
+                version = asset_version((STATIC / name).read_bytes())
+                html = html.replace(f'"/static/{name}"', f'"/static/{name}?v={version}"')
+            return self._send(200, html, "text/html; charset=utf-8")
         if path.startswith("/static/"):
             fp = (STATIC / path[len("/static/"):]).resolve()
             if not fp.is_file() or STATIC not in fp.parents:
@@ -1669,7 +1679,10 @@ class Handler(BaseHTTPRequestHandler):
                 ".woff2": "font/woff2",
             }.get(ext, "application/octet-stream")
             extra = {"Cache-Control": "public, max-age=3600"} if ext in (".jpg", ".jpeg", ".png", ".svg", ".webp", ".woff2") else None
-            return self._send(200, fp.read_bytes(), ctype, extra=extra)
+            data = fp.read_bytes()
+            if fp.parent == STATIC and fp.name in VERSIONED_ASSETS and q.get("v") == [asset_version(data)]:
+                extra = {"Cache-Control": "public, max-age=31536000, immutable"}
+            return self._send(200, data, ctype, extra=extra)
         if path == "/api/health":
             return self._json(200, {"ok": True, "time": datetime.now().isoformat(timespec="seconds")})
         if path == "/api/meta":

@@ -210,23 +210,35 @@ function errorHTML(err) {
 }
 
 /* ---------------------------------------------------------------- boot */
-async function boot() {
-  const retryDelays = [1200, 2500, 4000];
-  let lastErr = null;
-  for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+let metaRequest;
+
+async function fetchMeta() {
+  for (const delay of [0, 1200, 2500, 4000]) {
+    if (delay) await new Promise(resolve => setTimeout(resolve, delay));
     try {
       state.meta = await api('/api/meta');
-      lastErr = null;
-      break;
+      return;
     } catch (e) {
-      lastErr = e;
-      if (attempt < retryDelays.length) {
-        app.innerHTML = `<div class="app-loading">正在连接服务器…（第 ${attempt + 1}/${retryDelays.length} 次重试）</div>`;
-        await new Promise(r => setTimeout(r, retryDelays[attempt]));
-      }
+      if (delay === 4000) throw e;
     }
   }
-  if (lastErr) {
+}
+
+function ensureMeta() {
+  if (state.meta) return Promise.resolve();
+  metaRequest ??= fetchMeta().finally(() => { metaRequest = null; });
+  return metaRequest;
+}
+
+async function boot() {
+  if (!(state.token && state.user)) {
+    renderLogin();
+    ensureMeta().catch(() => {});
+    return;
+  }
+  try {
+    await ensureMeta();
+  } catch (_) {
     const isLocal = ['127.0.0.1', 'localhost'].includes(location.hostname);
     app.innerHTML = isLocal
       ? `<div class="app-loading">无法连接服务端，请确认 python3 server.py 已启动。</div>`
@@ -260,7 +272,8 @@ window.addEventListener('DOMContentLoaded', boot);
 
 /* ---------------------------------------------------------------- login */
 function renderLogin() {
-  const role = state.meta?.public_demo ? 'student' : state.loginRole;
+  const publicDemo = state.meta?.public_demo ?? (document.documentElement.dataset.publicDemo !== '0');
+  const role = publicDemo ? 'student' : state.loginRole;
   app.innerHTML = `
   <section class="login login-scene login-immersive">
     ${themeSwitch()}
@@ -278,7 +291,7 @@ function renderLogin() {
           <p>查清毕业学分缺口，将真实教学班无冲突排进下学期。</p>
         </div>
         <div class="login-card">
-          ${state.meta?.public_demo ? '' : `
+          ${publicDemo ? '' : `
           <div class="login-role-switch" role="tablist" aria-label="选择登录身份">
             <button type="button" class="login-role-tab ${role === 'student' ? 'active' : ''}" data-role-tab="student" role="tab" aria-selected="${role === 'student'}">
               ${icon('user')}<span>学生工作台</span>
@@ -304,14 +317,14 @@ function renderLogin() {
           </form>
           <div class="login-demo-strip">
             <div class="login-demo-label"><span>评审一键免密体验</span></div>
-            <div class="login-demo-grid${state.meta?.public_demo ? ' single' : ''}">
+            <div class="login-demo-grid${publicDemo ? ' single' : ''}">
               <button class="login-demo-entry is-student" type="button" id="enter-demo">${icon('user')}<span>体验学生端</span></button>
-              ${state.meta?.public_demo ? '' : `<button class="login-demo-entry is-admin" type="button" id="enter-admin-demo">${icon('shield')}<span>体验管理后台</span></button>`}
+              ${publicDemo ? '' : `<button class="login-demo-entry is-admin" type="button" id="enter-admin-demo">${icon('shield')}<span>体验管理后台</span></button>`}
             </div>
           </div>
           <div class="login-utilities">
             <button type="button" id="fill-demo">填入演示账号</button>
-            ${state.meta?.public_demo ? '' : `<button type="button" class="login-role" data-role="${role === 'student' ? 'admin' : 'student'}">${role === 'student' ? '管理员登录' : '返回学生登录'}</button>`}
+            ${publicDemo ? '' : `<button type="button" class="login-role" data-role="${role === 'student' ? 'admin' : 'student'}">${role === 'student' ? '管理员登录' : '返回学生登录'}</button>`}
           </div>
         </div>
       </div>
@@ -336,6 +349,7 @@ function renderLogin() {
     triggerBtn.disabled = true;
     triggerBtn.innerHTML = '<span class="spinner"></span>正在进入';
     try {
+      await ensureMeta();
       const creds = targetRole === 'admin'
         ? { username: 'admin', password: 'admin123', role: 'admin' }
         : { username: '2024302111001', password: 'demo123', role: 'student' };
@@ -357,7 +371,10 @@ function renderLogin() {
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span>正在登录';
     try {
-      const out = await api('/api/auth/login', { method: 'POST', body: { username: $('#login-user').value.trim(), password: $('#login-pass').value, role } });
+      const username = $('#login-user').value.trim();
+      const password = $('#login-pass').value;
+      await ensureMeta();
+      const out = await api('/api/auth/login', { method: 'POST', body: { username, password, role } });
       setSession(out.token, out.user, out.csrf || '');
       if (out.user.role === 'admin') await enterAdmin(); else await enterStudent({ animateLogin: true });
     } catch (err) {
